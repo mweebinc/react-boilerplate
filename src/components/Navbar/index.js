@@ -17,7 +17,7 @@ function NavBar(props) {
 
     return <Nav
         className="shadow-sm"
-        logo="/logo.svg"
+        logo="/logo.png"
         onClickNavigate={onClickNavigate}
         {...props}/>
 }

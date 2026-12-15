@@ -11,7 +11,7 @@ const employeeMenus = [
 const userMenus = [
   {
     name: "Lesther's Collection",
-    route: "/collection/lesther_collection",
+    route: "/collection/sales",
   },
   {
     name: "Gameng's Collection",
