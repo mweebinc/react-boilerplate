@@ -54,7 +54,6 @@ class MainPage extends BasePage {
       return (
         <div className="min-vh-100 d-flex justify-content-center align-items-center ">
           <Loader />
-           
         </div>
       );
     }
