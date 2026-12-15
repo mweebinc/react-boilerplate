@@ -60,7 +60,7 @@ class BaseListPresenter {
             limit: this.limit,
             skip: skip,
             where: {...this.where, ...this.search, ...this.filter},
-            includes: this.includes
+            include: this.includes
         };
         if (this.sort) {
             query.sort = this.sort;

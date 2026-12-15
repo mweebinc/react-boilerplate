@@ -13,6 +13,9 @@ import NotFoundPage from "../notfound";
 import Menus from "./menus.js";
 import Menu from "../../components/Menu/index.js";
 
+import SalePage from "../sale/SalePage.js";
+import SaleFormPage from "../sale/form/SaleFormPage.js";
+
 import CollectionListPage from "../collection-list/CollectionListPage.js";
 import CollectionFormPage from "../collection-form/CollectionFormPage.js";
 import SalesPage from "../Sales/SalesPage.js";
@@ -97,12 +100,16 @@ class MainPage extends BasePage {
             <Route path="/" element={<HomePage />} />
             <Route path="/users" element={<HomePage />} />
             <Route path="*" element={<NotFoundPage />} />
-            <Route path="/collection/:name" element={<CollectionListPage/>}/> 
-            {/* <Route path="/collection/:name/form" element={<CollectionFormPage/>}/> */}
+
+            <Route path="/sales/:name" element={<SalePage/>}/>
+            <Route path="/sales/:name/form" element={<SaleFormPage/>}/>
+            <Route path="/sales/:name/form/:id" element={<SaleFormPage/>}/>
+
+            <Route path="/collection/:name" element={<CollectionListPage/>}/>
+            <Route path="/collection/:name/form" element={<CollectionFormPage/>}/>
             <Route path="/collection/:name/form/:id" element={<CollectionFormPage/>}/>
-            {/* <Route path="/practice-form/:id" element={<CollectionFormPage/>}/> */}
-            <Route path="/collection/sales/sales-form" element={<SalesForm/>}/>
-            <Route path="/collection/sales" element={<SalesPage/>}/>
+            
+
           </Routes>
         </main>
       </Layout>
