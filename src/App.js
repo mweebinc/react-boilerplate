@@ -6,6 +6,7 @@ import SignInPage from "./pages/signin/SignInPage";
 import MainPage from "./pages/main/MainPage";
 import SignUpPage from "./pages/signup/SignUpPage";
 import TenantPage from "./pages/AppTenantPage";
+import NotMainPage from "./pages/main/NotMainPage";
 
 Queue.setUrl("https://api.innque.com/v1");
 Queue.setApplicationId("bitalyze"); // Replace with your actual application ID
@@ -19,6 +20,7 @@ function App() {
           <Route path="/signin" element={<SignInPage />} />
           <Route path="/signup" element={<SignUpPage />} />
           <Route path="/app" element={<TenantPage />} />
+          <Route path="/not" element={<NotMainPage />} />
           <Route path="/*" element={<MainPage />} />
         </Routes>
       </BrowserRouter>

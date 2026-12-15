@@ -1,30 +1,39 @@
-const employeeMenus = [
+const productMenus = [
   {
-    name: "Employees",
-    route: "/employees",
+    name: "Products",
+     route: "/collection/products",
   },
   {
-    name: "Positions",
-    route: "/employees",
+    name: "Product Type",
+     route: "/collection/product_types",
   },
+  {
+    name: "Category",
+     route: "/collection/Categories",
+  },
+  {
+    name: "Suppliers",
+     route: "/collection/suppliers",
+  },
+  {
+    name: "Sales",
+     route: "/collection/sales",
+  }
 ];
 const userMenus = [
   {
-    name: "Lesther's Collection",
-    route: "/collection/lesther_collection",
+    name: "Users",
+    route: "/collection/users",
   },
   {
-    name: "Gameng's Collection",
-    route: "/collection/reign_collection",
-  },
-  {
-    name: "Christian' Collection",
-    route: "/collection/christian_collection",
-  },
-  {
-  name:"Juvan's Collection",
-  route:"/collection/juvan_felipe"
+    name: "Roles",
+    route: "/collection/roles",
   }
+  // ,
+  // {
+  //   name: "Sessions",
+  //   route: "/collection/sessions",
+  // }
 ];
 
 export default [
@@ -39,8 +48,8 @@ export default [
     route: userMenus,
   },
   {
-    name: "Employee Management",
+    name: "Product Management",
     icon: "bi bi-people-fill",
-    route: employeeMenus,
+    route: productMenus,
   },
 ];
