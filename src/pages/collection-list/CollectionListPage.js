@@ -3,7 +3,7 @@ import CollectionListPresenter from './CollectionListPresenter';
 import {Button, dialog, InfiniteScroll, Progress, Table} from "nq-component";
 import {countObjectUseCase, deleteObjectUseCase, findObjectUseCase, upsertUseCase} from '../../usecases/object';
 import withRouter from "../../withRouter";
-import Search from "../../components/Search";
+// import Search from "../../components/Search";
 import BaseListPage from "../../base/BaseListPage";
 import NavBar from "../../components/Navbar";
 import InputFactory from "../../components/InputFactory";
@@ -52,7 +52,7 @@ class CollectionListPage extends BaseListPage {
 
 
     render() {
-        const schema = this.getSchema(this.getCollectionName());
+        const schema = this.getSchema(this.getCollectionName(""));
         const {objects, selected, count, loading} = this.state;
         if (!schema) return <Progress/>;
         return (<>
@@ -112,7 +112,7 @@ class CollectionListPage extends BaseListPage {
                                 />
                             })}
                         </div>
-                        <Search
+                        {/* <Search
                             schemas={this.getSchemas()}
                             className="mt-3"
                             onSubmit={this.searchSubmit.bind(this)}
@@ -123,7 +123,7 @@ class CollectionListPage extends BaseListPage {
                                 }
                                 acc[key] = properties;
                                 return acc;
-                            }, {})}/>
+                            }, {})}/> */}
                         <Table
                             fields={schema.fields}
                             objects={objects}

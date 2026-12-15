@@ -8,7 +8,7 @@ import SignUpPage from "./pages/signup/SignUpPage";
 import TenantPage from "./pages/AppTenantPage";
 
 Queue.setUrl("https://api.innque.com/v1");
-Queue.setApplicationId("your-app-id-here"); // Replace with your actual application ID
+Queue.setApplicationId("bitalyze"); // Replace with your actual application ID
 
 function App() {
   return (

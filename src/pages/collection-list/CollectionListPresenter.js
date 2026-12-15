@@ -13,6 +13,7 @@ class CollectionListPresenter extends BaseListPresenter {
         this.upsertUseCase = upsertUseCase;
     }
 
+
     componentDidUpdate(prevProps) {
         const prevClassName = prevProps.params.name;
         const newClassName = this.view.getCollectionName();
@@ -25,6 +26,7 @@ class CollectionListPresenter extends BaseListPresenter {
     onClickImport() {
 
     }
+    
     onClickExport() {
 
     }

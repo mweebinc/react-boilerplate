@@ -10,19 +10,27 @@ const employeeMenus = [
 ];
 const userMenus = [
   {
-    name: "Users",
-    route: "/users",
+    name: "Lesther's Collection",
+    route: "/collection/lesther_collection",
   },
   {
-    name: "Roles",
-    route: "/employees",
+    name: "Gameng's Collection",
+    route: "/collection/reign_collection",
   },
+  {
+    name: "Christian' Collection",
+    route: "/collection/christian_collection",
+  },
+  {
+  name:"Juvan's Collection",
+  route:"/collection/juvan_felipe"
+  }
 ];
 
 export default [
   {
     name: "Dashboard",
-    icon: "bi bi-layout-text-window-reverse",
+    icon: "bi bi-layout-text-window-rev erse",
     route: "/",
   },
   {

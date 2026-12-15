@@ -13,6 +13,9 @@ import NotFoundPage from "../notfound";
 import Menus from "./menus.js";
 import Menu from "../../components/Menu/index.js";
 
+import CollectionListPage from "../collection-list/CollectionListPage.js";
+import CollectionFormPage from "../collection-form/CollectionFormPage.js"
+
 class MainPage extends BasePage {
   constructor(props) {
     super(props);
@@ -39,11 +42,14 @@ class MainPage extends BasePage {
 
   render() {
     const user = this.getCurrentUser();
+    console.log("USER: ", user)
     const roles = this.getCurrentRoles();
+    console.log("this.state.loading", this.state.loading)
     if (this.state.loading) {
       return (
         <div className="min-vh-100 d-flex justify-content-center align-items-center ">
           <Loader />
+           
         </div>
       );
     }
@@ -89,6 +95,10 @@ class MainPage extends BasePage {
             <Route path="/" element={<HomePage />} />
             <Route path="/users" element={<HomePage />} />
             <Route path="*" element={<NotFoundPage />} />
+            <Route path="/collection/:name" element={<CollectionListPage/>}/>
+            <Route path="/collection/:name/form" element={<CollectionFormPage/>}/>
+            <Route path="/collection/:name/form/:id" element={<CollectionFormPage/>}/>
+            <Route path="/practice-form/:id" element={<CollectionFormPage/>}/> 
           </Routes>
         </main>
       </Layout>

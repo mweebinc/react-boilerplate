@@ -14,14 +14,15 @@
     "web-vitals": "2.1.4"
   },
   "devDependencies": {
-    "sass": "1.56.2",
-    "bootstrap": "5.3.0"
+    "@craco/craco": "7.1.0",
+    "bootstrap": "5.3.0",
+    "sass": "1.56.2"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "GENERATE_SOURCEMAP=false react-scripts build",
+    "start": "craco start",
+    "build": "craco build",
     "build:sass": "sass scss/index.scss public/assets/css/main.css",
-    "test": "react-scripts test",
+    "test": "craco test",
     "link": "yarn link nq nq-component"
   },
   "eslintConfig": {
