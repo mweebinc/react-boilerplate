@@ -7,8 +7,6 @@ import BaseFormPage from "../../../base/BaseFormPage";
 import NavBar from "../../../components/Navbar";
 import FormFactory from "../../../components/FormFactory";
 
-import {totalAmount} from "../form/SaleFormPresenter"
-
 class SaleFormPage extends BaseFormPage {
     constructor(props) {
         super(props);
@@ -17,7 +15,6 @@ class SaleFormPage extends BaseFormPage {
             this,
             getObjectUseCase(),
             upsertUseCase(),
-            totalAmount()
         );
     }
 
@@ -31,10 +28,6 @@ class SaleFormPage extends BaseFormPage {
         const schema = this.getSchema(this.getCollectionName());
         if (!schema) return <h1>no schema</h1>;
         const label = this.getObjectId() === undefined ? "Add New " : "Edit ";
-
-
-        const productPrice = 2;
-         const productQuantity = schema.field?.quantity.value || 0;
         return (
             <>
                 <NavBar

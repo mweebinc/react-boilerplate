@@ -18,8 +18,7 @@ import SaleFormPage from "../sale/form/SaleFormPage.js";
 
 import CollectionListPage from "../collection-list/CollectionListPage.js";
 import CollectionFormPage from "../collection-form/CollectionFormPage.js";
-import SalesPage from "../Sales/SalesPage.js";
-import SalesForm from "../Sales/Form/SalesForm.js";
+
 
 class MainPage extends BasePage {
   constructor(props) {
@@ -61,8 +60,8 @@ class MainPage extends BasePage {
       <Layout>
         <Layout.Context.Consumer>
           {(value) => (
-            <OffCanvas onSetShow={value.setCollapse} show={value.collapsed}>
-              <div className="offcanvas-body">
+            <OffCanvas onSetShow={value.setCollapse} show={value.collapsed} style={{backgroundColor: " #6257C7"}}>
+              <div className="offcanvas-body" style={{backgroundImage: "linear-gradient(180deg, #6257C7)"}}>
                 <nav className="navbar-dark">
                   <div className="text-center">
                     <LogoHolder
@@ -82,10 +81,12 @@ class MainPage extends BasePage {
                   />
                 </nav>
               </div>
-              <div className="m-3">
+              <div className="m-3"
+              style={{backgroundColor: " #6257C7"}}>
                 <button
                   className="nav-link text-white btn btn-link"
                   onClick={this.onClickSignOut.bind(this)}
+                  
                 >
                   <i className="bi bi-power"></i>
                   <span className="ms-2 fw-bold small">Log out</span>
