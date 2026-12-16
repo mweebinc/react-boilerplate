@@ -26,7 +26,20 @@ class SignInPage extends BasePage {
   render() {
     const master = this.props.params.master === "master";
     return (
-      <div className="vh-100">
+      <div className="vh-100"
+      style={{
+          backgroundImage: `
+      linear-gradient(
+        to bottom,
+        rgba(247, 244, 241, 1) 0%,
+        rgba(247, 244, 241, 0) 100%
+      ),
+      url('../../../bg-canvas.jpg')
+    `,
+          backgroundSize: "contain",
+          backgroundRepeat: "no-repeat",
+          backgroundPosition: "bottom"
+        }}>
         <div className="d-flex h-100">
           <div className="m-auto container p-3 p-lg-5">
             <div className="bg-white shadow rounded p-3 p-lg-5">

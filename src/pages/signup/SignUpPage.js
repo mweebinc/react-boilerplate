@@ -34,7 +34,20 @@ class SignUpPage extends BasePage {
   render() {
     const { user } = this.state;
     return (
-      <div className="vh-100">
+      <div className="vh-100"
+      style={{
+          backgroundImage: `
+      linear-gradient(
+        to bottom,
+        rgba(247, 244, 241, 1) 0%,
+        rgba(247, 244, 241, 0) 100%
+      ),
+      url('../../../bg-canvas.jpg')
+    `,
+          backgroundSize: "contain",
+          backgroundRepeat: "no-repeat",
+          backgroundPosition: "bottom"
+        }}>
         <div className="d-flex h-100">
           <div className="m-auto container p-3 px-lg-5 py-lg-4">
             <div className="bg-white shadow rounded p-3 px-lg-5 py-lg-4">

@@ -60,8 +60,8 @@ class MainPage extends BasePage {
       <Layout>
         <Layout.Context.Consumer>
           {(value) => (
-            <OffCanvas onSetShow={value.setCollapse} show={value.collapsed} style={{backgroundColor: " #6257C7"}}>
-              <div className="offcanvas-body" style={{backgroundImage: "linear-gradient(180deg, #6257C7)"}}>
+            <OffCanvas onSetShow={value.setCollapse} show={value.collapsed} style={{ backgroundImage: "linear-gradient(180deg, #6257C7)", boxShadow: "none", border: "none" }}>
+              <div className="offcanvas-body" style={{ backgroundImage: "linear-gradient(180deg, #6257C7)", boxShadow: "none", border: "none" }}>
                 <nav className="navbar-dark">
                   <div className="text-center">
                     <LogoHolder
@@ -82,11 +82,11 @@ class MainPage extends BasePage {
                 </nav>
               </div>
               <div className="m-3"
-              style={{backgroundColor: " #6257C7"}}>
+                style={{ backgroundColor: " #6257C7" }}>
                 <button
                   className="nav-link text-white btn btn-link"
                   onClick={this.onClickSignOut.bind(this)}
-                  
+
                 >
                   <i className="bi bi-power"></i>
                   <span className="ms-2 fw-bold small">Log out</span>
@@ -95,20 +95,34 @@ class MainPage extends BasePage {
             </OffCanvas>
           )}
         </Layout.Context.Consumer>
-        <main className="vh-100 d-flex flex-column">
+        <main className="vh-100 d-flex flex-column"
+          style={{
+            backgroundImage: `
+              linear-gradient(
+                to bottom,
+                rgba(247, 244, 241, 1) 0%,
+                rgba(247, 244, 241, 1) 30%,
+                rgba(247, 244, 241, 0.5) 100%
+              ),
+              url('../../../bg-canvas.jpg')
+            `,
+            backgroundSize: "contain",
+            backgroundRepeat: "no-repeat",
+            backgroundPosition: "bottom"
+          }}>
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/users" element={<HomePage />} />
             <Route path="*" element={<NotFoundPage />} />
 
-            <Route path="/sales/:name" element={<SalePage/>}/>
-            <Route path="/sales/:name/form" element={<SaleFormPage/>}/>
-            <Route path="/sales/:name/form/:id" element={<SaleFormPage/>}/>
+            <Route path="/sales/:name" element={<SalePage />} />
+            <Route path="/sales/:name/form" element={<SaleFormPage />} />
+            <Route path="/sales/:name/form/:id" element={<SaleFormPage />} />
 
-            <Route path="/collection/:name" element={<CollectionListPage/>}/>
-            <Route path="/collection/:name/form" element={<CollectionFormPage/>}/>
-            <Route path="/collection/:name/form/:id" element={<CollectionFormPage/>}/>
-            
+            <Route path="/collection/:name" element={<CollectionListPage />} />
+            <Route path="/collection/:name/form" element={<CollectionFormPage />} />
+            <Route path="/collection/:name/form/:id" element={<CollectionFormPage />} />
+
 
           </Routes>
         </main>
