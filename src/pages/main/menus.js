@@ -18,6 +18,10 @@ const productMenus = [
   {
     name: "Sales",
      route: "/sales/sales",
+  },
+  {
+      name: "Stocks",
+     route: "/stock/stock",
   }
 ];
 const userMenus = [

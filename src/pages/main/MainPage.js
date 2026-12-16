@@ -18,8 +18,9 @@ import SaleFormPage from "../sale/form/SaleFormPage.js";
 
 import CollectionListPage from "../collection-list/CollectionListPage.js";
 import CollectionFormPage from "../collection-form/CollectionFormPage.js";
-import SalesPage from "../Sales/SalesPage.js";
-import SalesForm from "../Sales/Form/SalesForm.js";
+
+import StockPage from "../stock/StockPage.js";
+import StockFormPage from "../stock/form/StockFormPage.js"
 
 class MainPage extends BasePage {
   constructor(props) {
@@ -100,13 +101,16 @@ class MainPage extends BasePage {
             <Route path="/users" element={<HomePage />} />
             <Route path="*" element={<NotFoundPage />} />
 
+            <Route path="/collection/:name" element={<CollectionListPage/>}/>
+            <Route path="/collection/:name/form" element={<CollectionFormPage/>}/>
+            <Route path="/collection/:name/form/:id" element={<CollectionFormPage/>}/>
+
             <Route path="/sales/:name" element={<SalePage/>}/>
             <Route path="/sales/:name/form" element={<SaleFormPage/>}/>
             <Route path="/sales/:name/form/:id" element={<SaleFormPage/>}/>
 
-            <Route path="/collection/:name" element={<CollectionListPage/>}/>
-            <Route path="/collection/:name/form" element={<CollectionFormPage/>}/>
-            <Route path="/collection/:name/form/:id" element={<CollectionFormPage/>}/>
+            <Route path="/stock/:name" element={<StockPage/>}/>
+            <Route path="/stock/:name/form" element={<StockFormPage/>}/>
             
 
           </Routes>
