@@ -1,36 +1,44 @@
 const productMenus = [
   {
     name: "Products",
-     route: "/collection/products",
+    icon: "bi bi-box-seam",
+    route: "/collection/products",
   },
   {
     name: "Product Type",
-     route: "/collection/product_types",
+    icon: "bi bi-journal-text",
+    route: "/collection/product_types",
   },
   {
     name: "Category",
-     route: "/collection/Categories",
+    icon: "bi bi-journal-richtext",
+    route: "/collection/Categories",
   },
   {
     name: "Suppliers",
-     route: "/collection/suppliers",
+    icon: "bi bi-people",
+    route: "/collection/suppliers",
   },
   {
     name: "Sales",
-     route: "/sales/sales",
+    icon: "bi bi-upc-scan",
+    route: "/sales/sales",
   },
   {
     name: "Discount",
-     route: "/collection/discounts",
+    icon: "bi bi-credit-card-2-back",
+    route: "/collection/discounts",
   }
 ];
 const userMenus = [
   {
     name: "Users",
+    icon: "bi bi-person",
     route: "/collection/users",
   },
   {
     name: "Roles",
+    icon: "bi bi-person-gear",
     route: "/collection/roles",
   }
   // ,
@@ -43,7 +51,7 @@ const userMenus = [
 export default [
   {
     name: "Dashboard",
-    icon: "bi bi-layout-text-window-rev erse",
+    icon: "bi bi-layout-text-window-reverse",
     route: "/",
   },
   {
