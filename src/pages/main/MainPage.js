@@ -81,7 +81,7 @@ class MainPage extends BasePage {
                     onClickItem={this.onClickMenu.bind(this)}
                     menus={menus}
                   />
-                </nav>
+                </nav>  
               </div>
               <div className="m-3"
               style={{backgroundColor: " #6257C7"}}>
@@ -113,7 +113,6 @@ class MainPage extends BasePage {
 
             <Route path="/stock/:name" element={<StockPage/>}/>
             <Route path="/stock/:name/form" element={<StockFormPage/>}/>
-            
 
           </Routes>
         </main>
