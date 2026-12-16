@@ -8,6 +8,7 @@ class UpsertObjectUseCase {
         } else {
             return new Queue.Document().create(collection, object);
         }
+        
     }
 }
 

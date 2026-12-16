@@ -21,7 +21,7 @@ const productMenus = [
   },
   {
     name: "Discount",
-     route: "/collection/discount",
+     route: "/collection/discounts",
   }
 ];
 const userMenus = [

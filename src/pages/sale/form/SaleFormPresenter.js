@@ -1,5 +1,5 @@
 import BaseFormPresenter from "../../../base/BaseFormPresenter";
-import UpdateObjectUseCase from "../../../usecases/object/UpdateObjectUseCase";
+import UpsertObjectUseCase from "../../../usecases/object/UpsertObjectUseCase";
 
 class SaleFormPresenter extends BaseFormPresenter {
     onChange(value, field) {
@@ -28,22 +28,20 @@ class SaleFormPresenter extends BaseFormPresenter {
 
     computeTotalAmount(change) {
         const itemAmount = this.change.items.selling_price;
-        console.log("c" + itemAmount);
         const itemQuantity = this.change.quantity;
-        console.log("b" + itemQuantity);
+
         const totalAmount = itemAmount * itemQuantity;
-        console.log("total " + totalAmount);
+
         this.change.total_amount = totalAmount;
         this.object.total_amount = totalAmount;
     }
 
     computeFinalAmount(change) {
         const discount = this.change.discount.discount_amount;
-        console.log("discount" + discount);
         const totalAmount = this.change.total_amount;
-        console.log("total amount" + totalAmount);
+
         const finalAmount = totalAmount - (totalAmount * (discount / 100));
-        console.log("final total " + finalAmount);
+
         this.change.final_amount = finalAmount;
         this.object.final_amount = finalAmount;
     }
@@ -52,19 +50,19 @@ class SaleFormPresenter extends BaseFormPresenter {
         const finalAmount = this.change.final_amount;
         const amountPaid = this.change.amount_paid;
         const changee = amountPaid - finalAmount;
-        console.log("total" + changee);
 
         this.change.amount_change = changee;
         this.object.amount_change = changee;
     }
 
-    updateQuantity(change) {
-        const itemQuantity = this.change.quantity;
-        console.log("itemQuantity" , itemQuantity)
-        const productQuantity = this.change.items.stock_quantity;
-        console.log("productQuantity" + productQuantity)
+    async updateQuantity(change) {
+        const itemQuantity = change.quantity;
+        const productQuantity = change.items.stock_quantity;
+
         const newQuantity = productQuantity - itemQuantity;
-        UpdateObjectUseCase("products", "stock_quantity", newQuantity)
+        change.items.stock_quantity = newQuantity;
+
+        await this.upsertUseCase.execute("products", change.items);
     }
 
     async save() {
@@ -78,14 +76,16 @@ class SaleFormPresenter extends BaseFormPresenter {
                     this.change[field] = this.change[field] || this.object[field];
                 }
             });
-            
+
         }
         try {
+            await this.updateQuantity(this.change);
+            
             const object = await this.upsertUseCase.execute(collection, this.change);
             this.object = object;
             this.change = {};
             this.view.setObject(this.object);
-            
+
         } catch (error) {
             throw error; // rethrow the error to be caught by the caller
         }
@@ -98,8 +98,9 @@ class SaleFormPresenter extends BaseFormPresenter {
         }
         try {
             this.view.submitting();
-            await this.save();
-            await this.updateQuantity(this.change);
+            if(this.change.amount_change > 0){
+                await this.save();
+            }
             this.view.submissionSuccess();
             this.view.showSuccessSnackbar("Successfully saved!");
         } catch (error) {
