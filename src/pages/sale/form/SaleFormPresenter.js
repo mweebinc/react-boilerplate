@@ -8,6 +8,7 @@ class SaleFormPresenter extends BaseFormPresenter {
         this.object[field] = value;
         this.view.setObject(this.object);
         this.view.setChange(this.change);
+        console.log("this.object", this.object)
 
         if (field == "quantity" && value && Object.keys(this?.change?.items ?? {}).length > 0) {
             console.log("quantity * product" + this.change)
