@@ -21,13 +21,18 @@ const productMenus = [
   },
   {
     name: "Sales",
-    icon: "bi bi-upc-scan",
+    icon: "bi bi-cart",
     route: "/sales/sales",
   },
   {
       name: "Stocks",
       icon: "bi bi-graph-up-arrow",
      route: "/stock/stock",
+  },
+  {
+    name: "Orders",
+    icon: "bi bi-upc-scan",
+    route: "/orders/orders",
   },
   {
     name: "Discount",

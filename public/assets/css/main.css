@@ -2028,8 +2028,8 @@ progress {
 .table-dark {
   --bs-table-color: #fff;
   /* --bs-table-bg: #22262a; */
-    --bs-table-bg: #6157c7;
-  --bs-table-border-color: #6157c7;
+    --bs-table-bg: #25267d;
+  --bs-table-border-color: #25267d;
   --bs-table-striped-bg: #262a2e;
   --bs-table-striped-color: #fff;
   --bs-table-active-bg: #383c3f;
@@ -2037,7 +2037,7 @@ progress {
   --bs-table-hover-bg: #33363a;
   --bs-table-hover-color: #fff;
   color: var(--bs-table-color);
-  border-color: #6157c7;
+  border-color: #25267d;
 }
 
 .table-responsive {
@@ -3943,7 +3943,7 @@ textarea.form-control-lg {
   align-items: center;
   justify-content: space-between;
   padding: var(--bs-navbar-padding-y) var(--bs-navbar-padding-x);
-  background-image: linear-gradient(90deg,  #6257c7, #96e9ff);
+  background-image: linear-gradient(90deg,  #25267d, #3cd5ff);
   /* background-image: var(--bs-gradient); */
 }
 .navbar > .container,
@@ -8841,7 +8841,7 @@ textarea.form-control-lg {
  /* TODO: logout color  */
 .bg-dark {
   --bs-bg-opacity: 1;
-  background-color: #6157c7 !important;
+  background-color: #25267d !important;
 }
 
 .bg-black {
