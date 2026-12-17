@@ -11,8 +11,13 @@ class SaleFormPresenter extends BaseFormPresenter {
         console.log("this.object", this.object)
 
         if (field == "quantity" && value && Object.keys(this?.change?.items ?? {}).length > 0) {
-            console.log("quantity * product" + this.change)
-            this.computeTotalAmount(this.change)
+            if (this.change.quantity > this.change.items.stock_quantity ){
+                this.change.total_amount = "error";
+                this.object.total_amount = "error";
+            }else{
+                console.log("quantity * product" + this.change)
+                this.computeTotalAmount(this.change)
+            }
         }
 
         if (Object.keys(this?.change?.discount ?? {}).length > 0) {
@@ -52,8 +57,13 @@ class SaleFormPresenter extends BaseFormPresenter {
         const amountPaid = this.change.amount_paid;
         const changee = amountPaid - finalAmount;
 
-        this.change.amount_change = changee;
-        this.object.amount_change = changee;
+        if(changee < 0){
+             this.change.amount_change = "kulang";
+                this.object.amount_change = "kulang";
+        }else{ 
+            this.change.amount_change = changee;
+            this.object.amount_change = changee;
+        }
     }
 
     async updateQuantity(change) {
@@ -81,7 +91,7 @@ class SaleFormPresenter extends BaseFormPresenter {
         }
         try {
             await this.updateQuantity(this.change);
-            
+
             const object = await this.upsertUseCase.execute(collection, this.change);
             this.object = object;
             this.change = {};
@@ -97,6 +107,10 @@ class SaleFormPresenter extends BaseFormPresenter {
             this.view.showSuccessSnackbar("Successfully saved!");
             return;
         }
+        if (this.change.amount_paid < this.change.final_amount ){
+               
+                return
+            }
         try {
             this.view.submitting();
             if(this.change.amount_change > 0){

@@ -37,6 +37,7 @@
   --bs-danger: #b22a34;
   --bs-light: #f1f2f4;
   --bs-dark: #22262a;
+  
   --bs-primary-rgb: 58, 87, 167;
   --bs-secondary-rgb: 255, 185, 2;
   --bs-success-rgb: 139, 195, 74;
@@ -2023,11 +2024,12 @@ progress {
   color: var(--bs-table-color);
   border-color: var(--bs-table-border-color);
 }
-
+/* TODO: table style  */
 .table-dark {
   --bs-table-color: #fff;
-  --bs-table-bg: #22262a;
-  --bs-table-border-color: #383c3f;
+  /* --bs-table-bg: #22262a; */
+    --bs-table-bg: #6157c7;
+  --bs-table-border-color: #6157c7;
   --bs-table-striped-bg: #262a2e;
   --bs-table-striped-color: #fff;
   --bs-table-active-bg: #383c3f;
@@ -2035,7 +2037,7 @@ progress {
   --bs-table-hover-bg: #33363a;
   --bs-table-hover-color: #fff;
   color: var(--bs-table-color);
-  border-color: var(--bs-table-border-color);
+  border-color: #6157c7;
 }
 
 .table-responsive {
@@ -2901,7 +2903,7 @@ textarea.form-control-lg {
   --bs-btn-font-weight: 500;
   --bs-btn-line-height: 1.5;
   --bs-btn-color: var(--bs-body-color);
-  --bs-btn-bg: transparent;
+  --bs-btn-bg: #93e2fc;
   --bs-btn-border-width: 1px;
   --bs-btn-border-color: transparent;
   --bs-btn-border-radius: var(--bs-border-radius);
@@ -2924,7 +2926,7 @@ textarea.form-control-lg {
   border: var(--bs-btn-border-width) solid var(--bs-btn-border-color);
   border-radius: var(--bs-btn-border-radius);
   background-color: var(--bs-btn-bg);
-  background-image: var(--bs-gradient);
+  /* background-image: var(--bs-gradient); */
   box-shadow: var(--bs-btn-box-shadow);
   transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
 }
@@ -2961,7 +2963,11 @@ textarea.form-control-lg {
   background-color: var(--bs-btn-active-bg);
   background-image: none;
   border-color: var(--bs-btn-active-border-color);
-  box-shadow: var(--bs-btn-active-shadow);
+  /* box-shadow: var(--bs-btn-active-shadow); */
+  box-shadow: inset 0px 3px 0px 0px #00000041;
+  padding-top: 11px;
+  padding-bottom: 5px;
+
 }
 .btn-check:checked + .btn:focus-visible, :not(.btn-check) + .btn:active:focus-visible, .btn:first-child:active:focus-visible, .btn.active:focus-visible, .btn.show:focus-visible {
   box-shadow: var(--bs-btn-active-shadow), var(--bs-btn-focus-box-shadow);
@@ -2977,20 +2983,21 @@ textarea.form-control-lg {
 }
 
 .btn-primary {
-  --bs-btn-color: #fff;
-  --bs-btn-bg: #3a57a7;
-  --bs-btn-border-color: #3a57a7;
-  --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: #314a8e;
-  --bs-btn-hover-border-color: #2e4686;
+  --bs-btn-color: #22262a;
+  --bs-btn-bg: #93e2fc;
+  --bs-btn-border-color: #93e2fc;
+  --bs-btn-hover-color: #000000;
+  --bs-btn-hover-bg: #5ecef4;
+  --bs-btn-hover-border-color: #5ecef4;
   --bs-btn-focus-shadow-rgb: 88, 112, 180;
-  --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: #2e4686;
-  --bs-btn-active-border-color: #2c417d;
+  --bs-btn-active-color: #000000;
+  --bs-btn-active-bg: #5ecef4;
+  --bs-btn-active-border-color: #93e2fc;
   --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
-  --bs-btn-disabled-color: #fff;
-  --bs-btn-disabled-bg: #3a57a7;
-  --bs-btn-disabled-border-color: #3a57a7;
+  --bs-btn-disabled-color: #5f5f5f;
+  --bs-btn-disabled-bg: #baeeff;
+  --bs-btn-disabled-border-color: #baeeff;
+  
 }
 
 .btn-secondary {
@@ -3758,20 +3765,23 @@ textarea.form-control-lg {
   --bs-nav-link-hover-color: var(--bs-link-hover-color);
   --bs-nav-link-disabled-color: var(--bs-secondary-color);
 
-  background-image: linear-gradient(90deg, #96e9ff, #999bff, #e39ff8);
+  /* background-image: linear-gradient(90deg, #96e9ff, #999bff, #e39ff8); */
   display: flex;
   flex-wrap: wrap;
   padding-left: 0;
   margin-bottom: 0;
   list-style: none;
 }
-
+/* TODO: nav items  */
 .nav-link {
   display: block;
-  padding: var(--bs-nav-link-padding-y) var(--bs-nav-link-padding-x);
+  padding: var(--bs-nav-link-padding-y) var(--bs-nav-link-padding-x) ;
   font-size: var(--bs-nav-link-font-size);
   font-weight: var(--bs-nav-link-font-weight);
+  border-radius: 0px 10px 10px 0px;
   color: var(--bs-nav-link-color);
+  padding-left: 1rem ;
+  margin-bottom: 0.2rem;
   text-decoration: none;
   background: none;
   border: 0;
@@ -3784,6 +3794,9 @@ textarea.form-control-lg {
 }
 .nav-link:hover, .nav-link:focus {
   color: var(--bs-nav-link-hover-color);
+  background-color: white;
+  border-radius: 0px 10px 10px 0px;
+  padding-left: 1rem ; 
 }
 .nav-link:focus-visible {
   outline: 0;
@@ -3793,6 +3806,10 @@ textarea.form-control-lg {
   color: var(--bs-nav-link-disabled-color);
   pointer-events: none;
   cursor: default;
+}
+
+.navbar-nav.ms-4 > .nav-item >.nav-link{
+  border-radius: 10px;
 }
 
 .nav-tabs {
@@ -3897,7 +3914,7 @@ textarea.form-control-lg {
 .tab-content > .active {
   display: block;
 }
-
+/* TODO: header  */
 .navbar {
   --bs-navbar-padding-x: 0;
   --bs-navbar-padding-y: 0.5rem;
@@ -3926,7 +3943,7 @@ textarea.form-control-lg {
   align-items: center;
   justify-content: space-between;
   padding: var(--bs-navbar-padding-y) var(--bs-navbar-padding-x);
-  background-image: linear-gradient(90deg, #96e9ff, #999bff, #e39ff8);
+  background-image: linear-gradient(90deg,  #6257c7, #96e9ff);
   /* background-image: var(--bs-gradient); */
 }
 .navbar > .container,
@@ -6818,7 +6835,7 @@ textarea.form-control-lg {
 
 .offcanvas-body {
   flex-grow: 1;
-  padding: var(--bs-offcanvas-padding-y) var(--bs-offcanvas-padding-x);
+  padding:  var(--bs-offcanvas-padding-y) var(--bs-offcanvas-padding-y) var(--bs-offcanvas-padding-x) 0px;
   overflow-y: auto;
 }
 
@@ -8782,10 +8799,10 @@ textarea.form-control-lg {
   --bs-link-underline-opacity: 1;
 }
 
-.bg-primary {
+/* .bg-primary {
   --bs-bg-opacity: 1;
   background-color: rgba(var(--bs-primary-rgb), var(--bs-bg-opacity)) !important;
-}
+} */
 
 .bg-secondary {
   --bs-bg-opacity: 1;
@@ -8817,9 +8834,14 @@ textarea.form-control-lg {
   background-color: rgba(var(--bs-light-rgb), var(--bs-bg-opacity)) !important;
 }
 
-.bg-dark {
+/* .bg-dark {
   --bs-bg-opacity: 1;
   background-color: rgba(var(--bs-dark-rgb), var(--bs-bg-opacity)) !important;
+} */
+ /* TODO: logout color  */
+.bg-dark {
+  --bs-bg-opacity: 1;
+  background-color: #6157c7 !important;
 }
 
 .bg-black {
