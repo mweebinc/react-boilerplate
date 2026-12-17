@@ -57,11 +57,9 @@ class OrderPage extends BaseListPage {
         if (!schema) return <Progress/>;
         return (<>
             <NavBar
-                action={() => (<div className="dropdown dropstart d-inline-block">
-                    <i role="button" data-bs-toggle="dropdown" className="bi bi-three-dots-vertical"></i>
+                action={() => (<div className="dropdown dropstart d-inline-block ">
+                    <i role="button" data-bs-toggle="dropdown" className="bi bi-three-dots-vertical text-dark"></i>
                     <div className="dropdown-menu fs-xs">
-
-
                         <button
                             onClick={this.onClickImport.bind(this)}
                             className="dropdown-item py-3">
@@ -152,7 +150,7 @@ class OrderPage extends BaseListPage {
                             loading={loading}
                             onClickItem={this.onClickItem.bind(this)}
                             className="mt-3"
-                            actions={schema._table?.actions.map((action, i) => ({
+                            actions={schema._table?.actions?.map((action, i) => ({
                                 ...action,
                                 onClick: this.navigateTo.bind(this, action.navigate + '/' + parse(action.props, {object: objects[i]}))
                             }))}

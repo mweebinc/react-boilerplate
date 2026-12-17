@@ -73,7 +73,7 @@ class MainPage extends BasePage {
                     <LogoHolder
                       className="bg-white"
                       textClassName="text-dark"
-                      logo={user.picture}
+                      logo={user.image}
                       name={user.username}
                     />
                     <p className="text-white mt-3">
