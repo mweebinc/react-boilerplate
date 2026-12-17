@@ -23,6 +23,8 @@ import OrderFormPage from "../order/form/OrderFormPage.js";
 import CollectionListPage from "../collection-list/CollectionListPage.js";
 import CollectionFormPage from "../collection-form/CollectionFormPage.js";
 
+import StockPage from "../stock/StockPage.js";
+import StockFormPage from "../stock/form/StockFormPage.js"
 
 class MainPage extends BasePage {
   constructor(props) {
@@ -83,7 +85,7 @@ class MainPage extends BasePage {
                     onClickItem={this.onClickMenu.bind(this)}
                     menus={menus}
                   />
-                </nav>
+                </nav>  
               </div>
               <div className="m-3"
                 // style={{ backgroundColor: " #6257C7" }}
@@ -120,18 +122,21 @@ class MainPage extends BasePage {
             <Route path="/users" element={<HomePage />} />
             <Route path="*" element={<NotFoundPage />} />
 
-            <Route path="/sales/:name" element={<SalePage />} />
-            <Route path="/sales/:name/form" element={<SaleFormPage />} />
-            <Route path="/sales/:name/form/:id" element={<SaleFormPage />} />
+            <Route path="/collection/:name" element={<CollectionListPage/>}/>
+            <Route path="/collection/:name/form" element={<CollectionFormPage/>}/>
+            <Route path="/collection/:name/form/:id" element={<CollectionFormPage/>}/>
 
+            <Route path="/sales/:name" element={<SalePage/>}/>
+            <Route path="/sales/:name/form" element={<SaleFormPage/>}/>
+            <Route path="/sales/:name/form/:id" element={<SaleFormPage/>}/>
+            
             <Route path="/orders/:name" element={<OrderPage />} />
             <Route path="/orders/:name/form" element={<OrderFormPage />} />
             <Route path="/orders/:name/form/:id" element={<OrderFormPage />} />
 
-            <Route path="/collection/:name" element={<CollectionListPage />} />
-            <Route path="/collection/:name/form" element={<CollectionFormPage />} />
-            <Route path="/collection/:name/form/:id" element={<CollectionFormPage />} />
 
+            <Route path="/stock/:name" element={<StockPage/>}/>
+            <Route path="/stock/:name/form" element={<StockFormPage/>}/>
 
           </Routes>
         </main>

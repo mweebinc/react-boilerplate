@@ -50,9 +50,9 @@ class SignInPage extends BasePage {
                       <img
                         className="img-fluid login-img mb-3 w-50"
                         alt="company logo"
-                        src="/logo.svg"
+                        src="/logo.png"
                       />
-                      <h1 className="fw-bold text-black">NQ Dashboard</h1>
+                      <h1 className="fw-bold text-black">INVENTORY</h1>
                     </div>
                   </div>
                 </div>

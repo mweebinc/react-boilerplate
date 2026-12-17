@@ -7,13 +7,13 @@ class SaleFormPresenter extends BaseFormPresenter {
     }
 
     changeTotalamount(change) {
-        
+
 
         const totalAmount = change;
         this.change.total_amount = totalAmount;
-            this.object.total_amount = totalAmount;
+        this.object.total_amount = totalAmount;
 
-            console.log(this.object.total_amount);
+        console.log(this.object.total_amount);
     }
 
     onChange(value, field) {
@@ -45,35 +45,32 @@ class SaleFormPresenter extends BaseFormPresenter {
 
 
     async computeTotalAmount(change) {
-        // const itemAmount = this.change.items.selling_price;
-        // const itemQuantity = this.change.quantity;
-
         const records = await this.findObjectUseCase.execute("orders", {
             where: { order_number: change.order_number },
         });
 
-        if(records.length < 1){
+        if (records.length < 1) {
             return
-        }else{
-console.log("abcdefghijklmnopqrstuv", records);
-        let total = 10;
-        records.forEach(element => {
-            total += element.total_cost;
+        } else {
+            console.log("abcdefghijklmnopqrstuv", records);
+            let total = 10;
+            records.forEach(element => {
+                total += element.total_cost;
 
-            console.log("first", element.total_cost, total);
-                
-        })
+                console.log("first", element.total_cost, total);
 
-        
-    try{
-    this.changeTotalamount(total);
-    }catch (error) {
-            throw error; // rethrow the error to be caught by the caller
+            })
+
+
+            try {
+                this.changeTotalamount(total);
+            } catch (error) {
+                throw error; // rethrow the error to be caught by the caller
+            }
         }
-        }
 
-        
-}
+
+    }
 
     computeFinalAmount(change) {
         const discount = this.change.discount.discount_amount;

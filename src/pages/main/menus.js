@@ -25,6 +25,11 @@ const productMenus = [
     route: "/sales/sales",
   },
   {
+      name: "Stocks",
+      icon: "bi bi-graph-up-arrow",
+     route: "/stock/stock",
+  },
+  {
     name: "Orders",
     icon: "bi bi-upc-scan",
     route: "/orders/orders",
