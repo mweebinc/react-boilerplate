@@ -34,7 +34,7 @@ class SaleFormPresenter extends BaseFormPresenter {
         var totalAmount = 0;
 
         productList.forEach(element => {
-            const productCost = element.product.selling_price;
+            const productCost = element.name.selling_price;
             const quantity = element.quantity;
 
             element.total_cost = productCost * quantity;
@@ -82,21 +82,21 @@ class SaleFormPresenter extends BaseFormPresenter {
         const productList = change.items;
 
         productList.forEach(element => {
-            const productQuantity = element.product.stock_quantity;
+            const productQuantity = element.name.stock_quantity;
             const itemQuantity = element.quantity;
 
             const newQuantity = productQuantity - itemQuantity;
-            element.product.stock_quantity = newQuantity;
+            element.name.stock_quantity = newQuantity;
             element.order_number = this.object.order_number
 
 
-            this.upsertUseCase.execute("products", element.product);
+            this.upsertUseCase.execute("products", element.name);
             this.upsertUseCase.execute("orders", element);
             console.log("for order_number input", element.order_number);
             console.log("for order_number object", this.object.order_number);
             console.log("for order_number change", this.change.order_number);
             console.log("for order", element)
-            console.log("for product", element.product)
+            console.log("for product", element.name)
             
         });
 

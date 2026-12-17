@@ -4,6 +4,7 @@ import OutputDate from "./type/OutputDate";
 import OutputBoolean from "./type/OutputBoolean";
 import OutputImage from "./type/OutputImage";
 import OutputPointer from "./type/OutputPointer";
+import OutputRelation from './type/OuputRelation';
 
 const outputComponents = {
     Email: OutputString,
@@ -16,6 +17,7 @@ const outputComponents = {
     Date: OutputDate,
     Image: OutputImage,
     Pointer: OutputPointer,
+    Relation: OutputRelation,
 };
 
 function OutputFactory({type, _type, field, object, ...options}) {

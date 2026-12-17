@@ -7,8 +7,8 @@ class OrderFormPresenter extends BaseFormPresenter {
         this.view.setObject(this.object);
         this.view.setChange(this.change);
 
-        if (field == "quantity" && value && Object.keys(this?.change?.product ?? {}).length > 0) {
-            if (this.change.quantity > this.change.product.stock_quantity ){
+        if (field == "quantity" && value && Object.keys(this?.change?.name ?? {}).length > 0) {
+            if (this.change.quantity > this.change.name.stock_quantity ){
                 this.change.total_cost = "error";
                 this.object.total_cost = "error";
             }else{
@@ -30,7 +30,7 @@ class OrderFormPresenter extends BaseFormPresenter {
     }
 
     computeTotalAmount(change) {
-        const productAmount = change.product.selling_price;
+        const productAmount = change.name.selling_price;
         const productQuantity = change.quantity;
 
         const totalCost = productAmount * productQuantity;
@@ -42,12 +42,12 @@ class OrderFormPresenter extends BaseFormPresenter {
 
     async updateQuantity(change) {
         const itemQuantity = change.quantity;
-        const productQuantity = change.product.stock_quantity;
+        const productQuantity = change.name.stock_quantity;
 
         const newQuantity = productQuantity - itemQuantity;
-        change.product.stock_quantity = newQuantity;
+        change.name.stock_quantity = newQuantity;
 
-        await this.upsertUseCase.execute("products", change.product);
+        await this.upsertUseCase.execute("products", change.name);
     }
 
     async save() {
