@@ -1,7 +1,7 @@
 import React from "react";
 import {InputJson, toDisplayCase} from "nq-component";
 import SaleFormPresenter from "./SaleFormPresenter";
-import {getObjectUseCase, updateObjectUseCase, upsertUseCase} from "../../../usecases/object";
+import {findObjectUseCase, getObjectUseCase, upsertUseCase} from "../../../usecases/object";
 import withRouter from "../../../withRouter";
 import BaseFormPage from "../../../base/BaseFormPage";
 import NavBar from "../../../components/Navbar";
@@ -15,8 +15,7 @@ class SaleFormPage extends BaseFormPage {
             this,
             getObjectUseCase(),
             upsertUseCase(),
-            updateObjectUseCase(),
-            upsertUseCase(),
+            findObjectUseCase(),
         );
     }
 

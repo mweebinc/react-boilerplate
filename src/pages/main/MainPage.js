@@ -16,6 +16,10 @@ import Menu from "../../components/Menu/index.js";
 import SalePage from "../sale/SalePage.js";
 import SaleFormPage from "../sale/form/SaleFormPage.js";
 
+import OrderPage from "../order/OrderPage.js";
+import OrderFormPage from "../order/form/OrderFormPage.js";
+
+
 import CollectionListPage from "../collection-list/CollectionListPage.js";
 import CollectionFormPage from "../collection-form/CollectionFormPage.js";
 
@@ -60,8 +64,8 @@ class MainPage extends BasePage {
       <Layout>
         <Layout.Context.Consumer>
           {(value) => (
-            <OffCanvas onSetShow={value.setCollapse} show={value.collapsed} style={{ backgroundImage: "linear-gradient(180deg, #6257C7)", boxShadow: "none", border: "none" }}>
-              <div className="offcanvas-body" style={{ backgroundImage: "linear-gradient(180deg, #6257C7)", boxShadow: "none", border: "none" }}>
+            <OffCanvas onSetShow={value.setCollapse} show={value.collapsed} style={{ backgroundImage: "linear-gradient(180deg, #25267d)", boxShadow: "none", border: "none" }}>
+              <div className="offcanvas-body" style={{ backgroundImage: "linear-gradient(180deg, #25267d)", boxShadow: "none", border: "none" }}>
                 <nav className="navbar-dark">
                   <div className="text-center">
                     <LogoHolder
@@ -82,7 +86,8 @@ class MainPage extends BasePage {
                 </nav>
               </div>
               <div className="m-3"
-                style={{ backgroundColor: " #6257C7" }}>
+                // style={{ backgroundColor: " #6257C7" }}
+                >
                 <button
                   className="nav-link text-white btn btn-link"
                   onClick={this.onClickSignOut.bind(this)}
@@ -118,6 +123,10 @@ class MainPage extends BasePage {
             <Route path="/sales/:name" element={<SalePage />} />
             <Route path="/sales/:name/form" element={<SaleFormPage />} />
             <Route path="/sales/:name/form/:id" element={<SaleFormPage />} />
+
+            <Route path="/orders/:name" element={<OrderPage />} />
+            <Route path="/orders/:name/form" element={<OrderFormPage />} />
+            <Route path="/orders/:name/form/:id" element={<OrderFormPage />} />
 
             <Route path="/collection/:name" element={<CollectionListPage />} />
             <Route path="/collection/:name/form" element={<CollectionFormPage />} />
