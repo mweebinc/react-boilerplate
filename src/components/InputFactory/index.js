@@ -1,5 +1,5 @@
 import React from "react";
-import {InputFactory as _InputFactory} from "nq-component";
+import InputFactoryComponent from "./InputFactory";
 import {findObjectUseCase, saveObjectUseCase} from "../../usecases/object";
 import {saveFileUseCase, saveImageUseCase} from "../../usecases/file";
 import Context from "../../AppContext";
@@ -8,22 +8,14 @@ const defaultProps = {};
 
 function InputFactory({type, _type, field, object, onChange, onProps, ...props}) {
     const context = React.useContext(Context);
-    const value = object && object[field];
     if (typeof onProps === "function") {
         props = onProps(props, object, field) || props;
-    }
-
-    const _onChange = (field, value) => {
-        if (object) {
-            object[field] = value;
-        }
-        onChange(value, field);
     }
 
     switch (_type || type) {
         default:
             return (
-                <_InputFactory
+                <InputFactoryComponent
                     type={type}
                     _type={_type}
                     field={field}
@@ -33,7 +25,7 @@ function InputFactory({type, _type, field, object, onChange, onProps, ...props})
                     findObject={findObjectUseCase()}
                     saveObject={saveObjectUseCase()}
                     saveImage={saveImageUseCase()}
-                    saveFile={saveFileUseCase()}
+                    saveFile={saveFileUseCase()} 
                     {...props}
                 />
             );

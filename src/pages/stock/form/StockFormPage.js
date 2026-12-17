@@ -65,11 +65,17 @@ class StockFormPage extends BaseFormPage {
                                                 rows="15"
                                             />
                                         ) : (
+                                            <>
                                             <FormFactory
                                                 schema={schema}
                                                 object={object}
                                                 onChange={this.onChange.bind(this)}
                                             />
+
+                                            
+                                            
+                                            </>
+                                            
                                         )}
                                     </div>
                                     <div className="mt-4">
