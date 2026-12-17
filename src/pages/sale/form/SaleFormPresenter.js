@@ -52,11 +52,10 @@ class SaleFormPresenter extends BaseFormPresenter {
             where: { order_number: change.order_number },
         });
 
-        if(records.length < 0){
+        if(records.length < 1){
             return
-        }
-
-        console.log("abcdefghijklmnopqrstuv", records);
+        }else{
+console.log("abcdefghijklmnopqrstuv", records);
         let total = 10;
         records.forEach(element => {
             total += element.total_cost;
@@ -65,12 +64,15 @@ class SaleFormPresenter extends BaseFormPresenter {
                 
         })
 
-        this.changeTotalamount(total);
+        
     try{
-    
+    this.changeTotalamount(total);
     }catch (error) {
             throw error; // rethrow the error to be caught by the caller
         }
+        }
+
+        
 }
 
     computeFinalAmount(change) {
