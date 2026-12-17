@@ -22,9 +22,18 @@ class StockFormPage extends BaseFormPage {
         this.setState({advanced: !this.state.advanced});
     }
 
+    sampleFunction(){
+        
+        console.log("object")
+    }
+    handleAlert(){
+        this.presenter.sampleFunction1()
+    }
+
     render() {
         const object = this.state.object;
         const advanced = this.state.advanced;
+        console.log("object12",object)
         const schema = this.getSchema(this.getCollectionName());
         if (!schema) return <h1>no schema</h1>;
         const label = this.getObjectId() === undefined ? "Add New " : "Edit ";
@@ -71,9 +80,7 @@ class StockFormPage extends BaseFormPage {
                                                 object={object}
                                                 onChange={this.onChange.bind(this)}
                                             />
-
-                                            
-                                            
+                                            <button onClick={this.handleAlert.bind(this)}>object</button>
                                             </>
                                             
                                         )}

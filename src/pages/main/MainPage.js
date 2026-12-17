@@ -73,7 +73,7 @@ class MainPage extends BasePage {
                     <LogoHolder
                       className="bg-white"
                       textClassName="text-dark"
-                      logo={user.picture}
+                      logo={user.image}
                       name={user.username}
                     />
                     <p className="text-white mt-3">
@@ -88,7 +88,6 @@ class MainPage extends BasePage {
                 </nav>  
               </div>
               <div className="m-3"
-                // style={{ backgroundColor: " #6257C7" }}
                 >
                 <button
                   className="nav-link text-white btn btn-link"
@@ -145,4 +144,4 @@ class MainPage extends BasePage {
   }
 }
 
-export default withRouter(MainPage);
+export default withRouter(MainPage);                                   

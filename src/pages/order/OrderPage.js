@@ -152,7 +152,7 @@ class OrderPage extends BaseListPage {
                             loading={loading}
                             onClickItem={this.onClickItem.bind(this)}
                             className="mt-3"
-                            actions={schema._table?.actions.map((action, i) => ({
+                            actions={schema._table?.actions?.map((action, i) => ({
                                 ...action,
                                 onClick: this.navigateTo.bind(this, action.navigate + '/' + parse(action.props, {object: objects[i]}))
                             }))}

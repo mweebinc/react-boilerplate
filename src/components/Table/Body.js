@@ -89,7 +89,7 @@ function Body({
                     colSpan={columns.length + 1}>
                     <AccordionCollapse
                         toggleable={toggleable}
-                        className="collapse p-3 "
+                        className="collapse p-3"
                         eventKey={`_${id}`}>
                         {onCollapse(index, object, excludes) || CollapseView(index, object, excludes, fields, actions, onClickItem, fieldImage)}
                     </AccordionCollapse>

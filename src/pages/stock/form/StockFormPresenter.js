@@ -9,7 +9,10 @@ class StockFormPresenter extends BaseFormPresenter {
     this.view.setChange(this.change); 
     console.log("this view", this.object)
     console.log("this change", this.change)
-
+    this.view.sampleFunction()
+}
+sampleFunction1(){
+    alert("object")
 }
 
 async updateQuantity(change = {}) {
@@ -38,7 +41,6 @@ async updateQuantity(change = {}) {
         throw new Error("Insufficient or invalid product stock.");
     }
    
-
     const updatedProduct = { ...product, stock_quantity: newStock };
      console.log("updated",updatedProduct)
      await this.upsertUseCase.execute("products", updatedProduct);
@@ -51,6 +53,5 @@ async save() {
 }
 
 }
-
 
 export default StockFormPresenter;
