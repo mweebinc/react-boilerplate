@@ -14,9 +14,15 @@ class Dashboard extends BasePage {
                 stockTransactions: [],
                 sales: [],
                 lowStockProducts: [],
-                totalSales: 0
+                totalSales: 0,
+                movementData: {
+                    weekly: {sales: [], stock: []},
+                    monthly: {sales: [], stock: []},
+                    yearly: {sales: [], stock: []}
+                }
             }
         };
+        this.state.period = "weekly";
         this.presenter = new DashboardPresenter(
             this,
             findObjectUseCase()
@@ -35,6 +41,10 @@ class Dashboard extends BasePage {
         this.presenter.loadDashboardData();
     }
 
+    onChangePeriod(period) {
+        this.setState({period});
+    }
+
     render() {
         const { dashboardData, loading } = this.state;
         
@@ -44,8 +54,11 @@ class Dashboard extends BasePage {
             stockTransactions,
             sales,
             lowStockProducts,
-            totalSales
+            totalSales,
+            movementData
         } = dashboardData;
+        const {period} = this.state;
+        const movement = movementData[period];
 
         if (loading) {
             return (
@@ -104,8 +117,30 @@ class Dashboard extends BasePage {
                     />
                 </div>
 
+                <div className="row g-4 mb-4">
+                    <div className="col-lg-6">
+                        <MovementCard
+                            title="Sale Movement"
+                            data={movement.sales}
+                            color="#0d6efd"
+                            prefix="PHP "
+                            period={period}
+                            onChangePeriod={this.onChangePeriod.bind(this)}
+                        />
+                    </div>
+                    <div className="col-lg-6">
+                        <MovementCard
+                            title="Stock Movement"
+                            data={movement.stock}
+                            color="#198754"
+                            period={period}
+                            onChangePeriod={this.onChangePeriod.bind(this)}
+                        />
+                    </div>
+                </div>
+
                 <div className="card border-0 shadow-sm">
-                    <div className="card-header sbg-white fw-bold">
+                    <div className="card-header bg-white fw-bold">
                         Low Stock Products
                     </div>
                     <div className="card-body p-0">
@@ -140,6 +175,128 @@ class Dashboard extends BasePage {
             </div >
         );
     }
+}
+
+function MovementCard({
+    title,
+    data,
+    color,
+    prefix,
+    period,
+    onChangePeriod
+}) {
+    return (
+        <div className="card border-0 shadow-sm h-100">
+            <div className="card-header bg-white d-flex justify-content-between align-items-center">
+                <span className="fw-bold">{title}</span>
+                <PeriodButtons
+                    period={period}
+                    onChangePeriod={onChangePeriod}
+                />
+            </div>
+            <div className="card-body">
+                <MovementChart
+                    title={title}
+                    data={data}
+                    color={color}
+                    prefix={prefix}
+                />
+            </div>
+        </div>
+    );
+}
+
+function PeriodButtons({period, onChangePeriod}) {
+    return (
+        <div className="btn-group btn-group-sm" role="group">
+            {["weekly", "monthly", "yearly"].map(value => (
+                <button
+                    key={value}
+                    type="button"
+                    className={`btn ${
+                        period === value
+                            ? "btn-primary"
+                            : "btn-outline-primary"
+                    }`}
+                    onClick={() => onChangePeriod(value)}
+                >
+                    {value.charAt(0).toUpperCase() + value.slice(1)}
+                </button>
+            ))}
+        </div>
+    );
+}
+
+function MovementChart({title, data, color, prefix = ""}) {
+    const width = 700;
+    const height = 280;
+    const plotTop = 25;
+    const plotBottom = 205;
+    const plotHeight = plotBottom - plotTop;
+    const maxValue = Math.max(
+        1,
+        ...data.map(item => Math.abs(item.value))
+    );
+    const barWidth = data.length > 0
+        ? Math.min(54, (width - 40) / data.length - 12)
+        : 0;
+
+    return (
+        <div>
+            <svg
+                viewBox={`0 0 ${width} ${height}`}
+                width="100%"
+                height="280"
+                role="img"
+                aria-label={title}
+            >
+                <line
+                    x1="20"
+                    y1={plotBottom}
+                    x2={width - 20}
+                    y2={plotBottom}
+                    stroke="#dee2e6"
+                />
+                {data.map((item, index) => {
+                    const slotWidth = (width - 40) / data.length;
+                    const x = 20 + index * slotWidth +
+                        (slotWidth - barWidth) / 2;
+                    const barHeight =
+                        Math.abs(item.value) / maxValue * plotHeight;
+                    const y = item.value >= 0
+                        ? plotBottom - barHeight
+                        : plotBottom;
+
+                    return (
+                        <g key={`${item.label}-${index}`}>
+                            <rect
+                                x={x}
+                                y={y}
+                                width={barWidth}
+                                height={Math.max(barHeight, 1)}
+                                rx="4"
+                                fill={color}
+                            >
+                                <title>
+                                    {item.label}: {prefix}
+                                    {item.value.toLocaleString()}
+                                </title>
+                            </rect>
+                            <text
+                                x={x + barWidth / 2}
+                                y={plotBottom + 22}
+                                textAnchor="middle"
+                                fontSize="12"
+                                fill="#6c757d"
+                            >
+                                {item.label}
+                            </text>
+                        </g>
+                    );
+                })}
+            </svg>
+        </div>
+    );
 }
 
 function SummaryCard({ title, value, icon, color }) {
