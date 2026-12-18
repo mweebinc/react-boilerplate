@@ -50,14 +50,14 @@ class SignInPage extends BasePage {
                       <img
                         className="img-fluid login-img mb-3 w-50"
                         alt="company logo"
-                        src="/logo.png"
+                        src="/logo-recolored (1).png"
                       />
-                      <h1 className="fw-bold text-black">INVENTORY</h1>
+                      <h1 className="fw-bold" style={{color:"#25267d"}}>INVENTORY</h1>
                     </div>
                   </div>
                 </div>
                 <div className="col-md-6 p-3 px-lg-5 py-lg-4">
-                  <h2 className="fw-bold mb-3">Login</h2>
+                  <h2 className="fw-bold mb-3"  style={{color:"#25267d"}}>Login</h2>
                   <form onSubmit={this.formSubmit.bind(this)}>
                     <div className="row g-3">
                       <div className="col-md-12">
@@ -111,9 +111,10 @@ class SignInPage extends BasePage {
                       <div className="text-center">
                         <Button
                           progress={this.state.progress}
-                          style={{color:"#fff"}}
+                          style={{color:"#25267d"}}
                           type="submit"
                           className="btn btn-primary w-50"
+                          
                         >
                           {this.state.progress ? "Please wait..." : "LOGIN"}
                         </Button>
