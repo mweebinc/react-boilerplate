@@ -1,15 +1,15 @@
 import React from 'react';
 import SalePresenter from './SalePresenter';
-import {Button, dialog, InfiniteScroll, Progress} from "nq-component";
-import {countObjectUseCase, deleteObjectUseCase, findObjectUseCase, upsertUseCase} from '../../usecases/object';
+import { Button, dialog, InfiniteScroll, Progress } from "nq-component";
+import { countObjectUseCase, deleteObjectUseCase, findObjectUseCase, upsertUseCase } from '../../usecases/object';
 import withRouter from "../../withRouter";
 // import Search from "../../components/Search";
 import BaseListPage from "../../base/BaseListPage";
 import NavBar from "../../components/Navbar";
 import InputFactory from "../../components/InputFactory";
 import Table from "../../components/Table"
-import {toDisplayCase} from "nq-component";
-import {parse} from "nq";
+import { toDisplayCase } from "nq-component";
+import { parse } from "nq";
 
 class SalePage extends BaseListPage {
     constructor(props) {
@@ -20,6 +20,7 @@ class SalePage extends BaseListPage {
     /*when class change*/
     componentDidUpdate(prevProps, prevState) {
         this.presenter.componentDidUpdate(prevProps, prevState);
+        this.presenter.bestSeller();
     }
 
     closeDialog() {
@@ -39,23 +40,28 @@ class SalePage extends BaseListPage {
         switch (type) {
             case "Pointer":
                 if (Object.keys(value).length > 0) {
-                    where[field] = {id: value.id};
+                    where[field] = { id: value.id };
                 }
                 break;
             case "Boolean":
                 where[field] = value;
                 break;
             default:
-                where[field] = {$regex: value, $options: "i"};
+                where[field] = { $regex: value, $options: "i" };
         }
         this.searchSubmit(where);
     }
 
+    setBestSeller(bestSeller) {
+        this.setState({ bestSeller, bestSellerLoading: false });
+    }
 
     render() {
         const schema = this.getSchema("sales");
-        const {objects, selected, count, loading} = this.state;
-        if (!schema) return <Progress/>;
+        const { objects, selected, count, loading } = this.state;
+
+        const { bestSeller, bestSellerLoading } = this.state;
+        if (!schema) return <Progress />;
         return (<>
             <NavBar
                 action={() => (<div className="dropdown dropstart d-inline-block">
@@ -66,23 +72,23 @@ class SalePage extends BaseListPage {
                         <button
                             onClick={this.onClickImport.bind(this)}
                             className="dropdown-item py-3">
-                            <i className='bi bi-arrow-down-square pe-2'/>Import Data
+                            <i className='bi bi-arrow-down-square pe-2' />Import Data
                         </button>
                         <button
                             onClick={this.onClickExport.bind(this)}
                             disabled={selected.length < 1}
                             className="dropdown-item py-3">
-                            <i className='bi bi-arrow-up-square pe-2'/>Export Data
+                            <i className='bi bi-arrow-up-square pe-2' />Export Data
                         </button>
                         <button
                             onClick={this.onClickDeleteSelected.bind(this)}
                             disabled={selected.length < 1}
                             className="dropdown-item py-3">
-                            <i className="bi bi-trash pe-2"/>
+                            <i className="bi bi-trash pe-2" />
                             Delete selected
                         </button>
                     </div>
-                </div>)}/>
+                </div>)} />
             <div className="overflow-auto">
                 <InfiniteScroll
                     className="h-100"
@@ -101,7 +107,7 @@ class SalePage extends BaseListPage {
                         </div>
                         <div className="d-flex mt-3">
                             {Object.keys(schema.filters || {}).map(field => {
-                                let {type, ...options} = schema.filters[field];
+                                let { type, ...options } = schema.filters[field];
                                 return <InputFactory
                                     key={field}
                                     className="ms-1"
@@ -125,6 +131,22 @@ class SalePage extends BaseListPage {
                                 acc[key] = properties;
                                 return acc;
                             }, {})}/> */}
+
+                        <div className="col-sm-6 col-lg-4 col-xl">
+                            <div className="card border-0 shadow-sm h-100">
+                                <div className="card-body d-flex align-items-center">
+                                    <div className={`text-blue fs-2 me-3`}>
+
+                                    </div>
+                                    <div>
+                                        <div className="text-muted small">Best Seller</div>
+
+                                        <div className="fw-bold fs-4"> <i className="bi bi-basket"></i>  {bestSeller?.name}</div>
+                                        <small>{bestSeller?.quantity} sold</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                         <Table
                             fields={schema.fields}
                             objects={objects}
@@ -155,7 +177,7 @@ class SalePage extends BaseListPage {
                             className="mt-3"
                             actions={schema._table?.actions.map((action, i) => ({
                                 ...action,
-                                onClick: this.navigateTo.bind(this, action.navigate + '/' + parse(action.props, {object: objects[i]}))
+                                onClick: this.navigateTo.bind(this, action.navigate + '/' + parse(action.props, { object: objects[i] }))
                             }))}
                         />
                     </div>
@@ -165,8 +187,8 @@ class SalePage extends BaseListPage {
                 <Button
                     className="btn btn-primary shadow-sm bg-primary"
                     onClick={this.onClickAdd.bind(this)}
-                    style={{width: '50px', height: '50px', borderRadius: '25px'}}>
-                    <i className="bi bi-plus-lg"/>
+                    style={{ width: '50px', height: '50px', borderRadius: '25px' }}>
+                    <i className="bi bi-plus-lg" />
                 </Button>
             </div>
         </>);

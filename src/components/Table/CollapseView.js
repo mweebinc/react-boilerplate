@@ -56,7 +56,7 @@ function CollapseView(index, object, excludeFields, fields, actions, onClickItem
                         :
                         (
                             <button
-                                className="btn btn-primary btn-sm"
+                                className="btn btn-primary fs-sm ms-3"
                                 onClick={() => onClickItem(index)}>EDIT
                             </button>
                         )

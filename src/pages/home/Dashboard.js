@@ -1,6 +1,6 @@
 import React from "react";
 import BasePage from "../../base/BasePage";
-import {findObjectUseCase} from "../../usecases/object";
+import { findObjectUseCase } from "../../usecases/object";
 import withRouter from "../../withRouter";
 import DashboardPresenter from "./DashboardPresenter";
 
@@ -28,7 +28,7 @@ class Dashboard extends BasePage {
     }
 
     setDashboardData(dashboardData) {
-        this.setState({dashboardData});
+        this.setState({ dashboardData });
     }
 
     onClickRefresh() {
@@ -36,7 +36,9 @@ class Dashboard extends BasePage {
     }
 
     render() {
-        const {dashboardData, loading} = this.state;
+        const { dashboardData, loading } = this.state;
+        
+
         const {
             products,
             stockTransactions,
@@ -100,11 +102,10 @@ class Dashboard extends BasePage {
                         icon="bi-cash-stack"
                         color="info"
                     />
-                    
                 </div>
 
                 <div className="card border-0 shadow-sm">
-                    <div className="card-header bg-white fw-bold">
+                    <div className="card-header sbg-white fw-bold">
                         Low Stock Products
                     </div>
                     <div className="card-body p-0">
@@ -136,12 +137,12 @@ class Dashboard extends BasePage {
                         )}
                     </div>
                 </div>
-            </div>
+            </div >
         );
     }
 }
 
-function SummaryCard({title, value, icon, color}) {
+function SummaryCard({ title, value, icon, color }) {
     return (
         <div className="col-sm-6 col-lg-4 col-xl">
             <div className="card border-0 shadow-sm h-100">

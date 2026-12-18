@@ -40,7 +40,7 @@ class HomePage extends BasePage {
         return (
             <>
                 <NavBar className="shadow-sm" />
-                <Dashboard/>
+                <Dashboard/>    
             </>
         );
     }

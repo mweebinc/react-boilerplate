@@ -60,10 +60,10 @@ function Table({
     return (
         <div className="position-relative">
             <div
-                className={classNames("table-responsive shadow-sm", className)}
+                className={classNames("table-responsive", className)}
                 ref={setRef}
                 {...props}>
-                <table className="table mb-0 w-100 table-striped">
+                <table className="table mb-0 w-100 table-striped" style={{borderRadius:"10px", overflow:"hidden"}}>
                     <thead className="table-dark">
                     <Head
                         fields={fields}
@@ -113,7 +113,6 @@ function Table({
                     }
                     </tbody>
                 </table>
-                ljhdcusgfygu
             </div>
         </div>
 
