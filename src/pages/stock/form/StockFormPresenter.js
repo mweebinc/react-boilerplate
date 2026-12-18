@@ -1,4 +1,3 @@
-import Item from "nq-component/dist/Menu/Item";
 import BaseFormPresenter from "../../../base/BaseFormPresenter";
 
 class StockFormPresenter extends BaseFormPresenter {
@@ -9,7 +8,7 @@ class StockFormPresenter extends BaseFormPresenter {
     this.view.setChange(this.change); 
     console.log("this view", this.object)
     console.log("this change", this.change)
-    this.view.sampleFunction()
+    // this.view.sampleFunction()
 }
 sampleFunction1(){
     alert("object")
@@ -44,11 +43,16 @@ async updateQuantity(change = {}) {
     const updatedProduct = { ...product, stock_quantity: newStock };
      console.log("updated",updatedProduct)
      await this.upsertUseCase.execute("products", updatedProduct);
-    
+     change.product = updatedProduct;
 }
 
 async save() {
+    const collection = this.view.getCollectionName();
     await this.updateQuantity(this.change);
+    const object = await this.upsertUseCase.execute(collection, this.change);
+    this.object = object;
+    this.change = {};
+    this.view.setObject(this.object);
     this.view.navigateBack()
 }
 

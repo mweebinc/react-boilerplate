@@ -22,13 +22,13 @@ class StockFormPage extends BaseFormPage {
         this.setState({advanced: !this.state.advanced});
     }
 
-    sampleFunction(){
+    // sampleFunction(){
         
-        console.log("object")
-    }
-    handleAlert(){
-        this.presenter.sampleFunction1()
-    }
+    //     console.log("object")
+    // }
+    // handleAlert(){
+    //     this.presenter.sampleFunction1()
+    // }
 
     render() {
         const object = this.state.object;
@@ -80,7 +80,7 @@ class StockFormPage extends BaseFormPage {
                                                 object={object}
                                                 onChange={this.onChange.bind(this)}
                                             />
-                                            <button onClick={this.handleAlert.bind(this)}>object</button>
+                                            {/* <button onClick={this.handleAlert.bind(this)}>object</button> */}
                                             </>
                                             
                                         )}
