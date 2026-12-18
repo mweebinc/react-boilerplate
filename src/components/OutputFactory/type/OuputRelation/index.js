@@ -15,11 +15,7 @@ function OutputRelation({field, fields, object, target, schemas, indexes}) {
     const _indexes = indexes || defaultIndexes;
 
     const value = object[field];
-    const relation = Array.isArray(value)
-        ? value
-        : value && Array.isArray(value.items)
-            ? value.items
-            : [];
+    const relation = Array.isArray(value) ? value : [];
     if (Array.isArray(relation) && relation.length > 0) {
         const labels = relation
             .filter(item => item && typeof item === 'object')
@@ -34,7 +30,6 @@ function OutputRelation({field, fields, object, target, schemas, indexes}) {
                 .filter(value => value !== undefined && value !== null && value !== '')
                 .join(' '))
             .filter(Boolean);
-
         return labels.length > 0 ? labels.join(', ') : null;
     }
     return null;

@@ -13,6 +13,11 @@ class SaleFormPresenter extends BaseFormPresenter {
         this.view.setChange(this.change);
 
         if (Object.keys(this?.change?.items ?? {}).length > 0) {
+        //     if (this.change.items.quantity == 5){
+        //         console.log("nope", this.change.items.quantity);
+        //     return
+        // }
+        // console.log("yep", this.change.items.quantity);
             console.log("computeTotalAmount", this.change)
             this.computeTotalAmount(this.change)
         }
@@ -87,12 +92,14 @@ class SaleFormPresenter extends BaseFormPresenter {
 
             const newQuantity = productQuantity - itemQuantity;
             element.name.stock_quantity = newQuantity;
-            element.order_number = this.object.order_number
-
-
             this.upsertUseCase.execute("products", element.name);
+
+            element.order_number = this.object.order_number
+            element.name.name = element.name.name
             this.upsertUseCase.execute("orders", element);
+
             console.log("for order_number input", element.order_number);
+            console.log("for product name", element.name);
             console.log("for order_number object", this.object.order_number);
             console.log("for order_number change", this.change.order_number);
             console.log("for order", element)
