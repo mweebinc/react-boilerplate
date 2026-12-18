@@ -81,8 +81,6 @@ class SaleFormPresenter extends BaseFormPresenter {
         }
     }
 
-
-
     async updateQuantity(change) {  
         const productList = change.items;
 
