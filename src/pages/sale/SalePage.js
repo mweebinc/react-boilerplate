@@ -171,7 +171,7 @@ class SalePage extends BaseListPage {
 
 
                         <div className="col-sm-6 col-lg-4 col-xl">
-                            <div className="card border-0 shadow-sm h-100">
+                            <div className="card border-0 shadow-sm h-100"  style={{borderRadius:"3px"}}>
                                 <div className="card-body d-flex align-items-center">
                                     <div className={`text-blue fs-2 me-3`}>
 
@@ -187,7 +187,7 @@ class SalePage extends BaseListPage {
                         </div>
 
                         <div className="col-sm-6 col-lg-4 col-xl">
-                            <div className="card border-0 shadow-sm h-100">
+                            <div className="card border-0 shadow-sm h-100"  style={{borderRadius:"3px"}}>
                                 <div className="card-body d-flex align-items-center">
                                     <div className={`text-blue fs-2 me-3`}>
 
@@ -203,7 +203,7 @@ class SalePage extends BaseListPage {
                         </div>
 
                         <div className="col-sm-6 col-lg-4 col-xl">
-                            <div className="card border-0 shadow-sm h-100">
+                            <div className="card border-0 shadow-sm h-100" style={{borderRadius:"3px"}}>
                                 <div className="card-body d-flex align-items-center">
                                     <div className={`text-blue fs-2 me-3`}>
 
@@ -258,7 +258,7 @@ class SalePage extends BaseListPage {
                 <Button
                     className="btn btn-primary shadow-sm bg-primary"
                     onClick={this.onClickAdd.bind(this)}
-                    style={{ width: '50px', height: '50px', borderRadius: '25px' }}>
+                    style={{ width: '50px', height: '50px', borderRadius: '3    px' }}>
                     <i className="bi bi-plus-lg" />
                 </Button>
             </div>

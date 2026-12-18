@@ -238,7 +238,17 @@ function MovementChart({data, color, prefix = ""}) {
     const slotWidth = data.length > 0
         ? (width - 40) / data.length
         : 0;
-    const barWidth = Math.min(54, slotWidth - 12);
+    const points = data.map((item, index) => {
+        const x = data.length === 1
+            ? width / 2
+            : 20 + index * slotWidth + slotWidth / 2;
+        const y = plotBottom -
+            (item.value / maxValue) * plotHeight;
+        return {x, y, item};
+    });
+    const linePoints = points
+        .map(point => `${point.x},${point.y}`)
+        .join(" ");
 
     return (
         <svg
@@ -254,42 +264,42 @@ function MovementChart({data, color, prefix = ""}) {
                 y2={plotBottom}
                 stroke="#dee2e6"
             />
-            {data.map((item, index) => {
-                const barHeight =
-                    Math.abs(item.value) / maxValue * plotHeight;
-                const x = 20 + index * slotWidth +
-                    (slotWidth - barWidth) / 2;
-                const y = item.value >= 0
-                    ? plotBottom - barHeight
-                    : plotBottom;
-
-                return (
-                    <g key={`${item.label}-${index}`}>
-                        <rect
-                            x={x}
-                            y={y}
-                            width={barWidth}
-                            height={Math.max(barHeight, 1)}
-                            rx="4"
-                            fill={color}
-                        >
-                            <title>
-                                {item.label}: {prefix}
-                                {item.value.toLocaleString()}
-                            </title>
-                        </rect>
-                        <text
-                            x={x + barWidth / 2}
-                            y={plotBottom + 22}
-                            textAnchor="middle"
-                            fontSize="12"
-                            fill="#6c757d"
-                        >
-                            {item.label}
-                        </text>
-                    </g>
-                );
-            })}
+            {points.length > 1 && (
+                <polyline
+                    points={linePoints}
+                    fill="none"
+                    stroke={color}
+                    strokeWidth="3"
+                    strokeLinejoin="round"
+                    strokeLinecap="round"
+                />
+            )}
+            {points.map(({x, y, item}, index) => (
+                <g key={`${item.label}-${index}`}>
+                    <circle
+                        cx={x}
+                        cy={y}
+                        r="5"
+                        fill="#fff"
+                        stroke={color}
+                        strokeWidth="3"
+                    >
+                        <title>
+                            {item.label}: {prefix}
+                            {item.value.toLocaleString()}
+                        </title>
+                    </circle>
+                    <text
+                        x={x}
+                        y={plotBottom + 22}
+                        textAnchor="middle"
+                        fontSize="12"
+                        fill="#6c757d"
+                    >
+                        {item.label}
+                    </text>
+                </g>
+            ))}
         </svg>
     );
 }
@@ -297,7 +307,7 @@ function MovementChart({data, color, prefix = ""}) {
 function SummaryCard({ title, value, icon, color }) {
     return (
         <div className="col-sm-6 col-lg-4 col-xl">
-            <div className="card border-0 shadow-sm h-100">
+            <div className="card border-0 shadow-sm h-100"  style={{borderRadius:"3px"}}>
                 <div className="card-body d-flex align-items-center">
                     <div className={`text-${color} fs-2 me-3`}>
                         <i className={`bi ${icon}`}></i>
