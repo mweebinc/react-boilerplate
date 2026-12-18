@@ -2924,7 +2924,8 @@ textarea.form-control-lg {
   cursor: pointer;
   user-select: none;
   border: var(--bs-btn-border-width) solid var(--bs-btn-border-color);
-  border-radius: var(--bs-btn-border-radius);
+  /* border-radius: var(--bs-btn-border-radius); */
+  border-radius: 3px;
   background-color: var(--bs-btn-bg);
   /* background-image: var(--bs-gradient); */
   box-shadow: var(--bs-btn-box-shadow);
@@ -3778,7 +3779,7 @@ textarea.form-control-lg {
   padding: var(--bs-nav-link-padding-y) var(--bs-nav-link-padding-x) ;
   font-size: var(--bs-nav-link-font-size);
   font-weight: var(--bs-nav-link-font-weight);
-  border-radius: 0px 10px 10px 0px;
+  border-radius: 0px 3px 3px 0px;
   color: var(--bs-nav-link-color);
   padding-left: 1rem ;
   margin-bottom: 0.2rem;
@@ -3795,7 +3796,7 @@ textarea.form-control-lg {
 .nav-link:hover, .nav-link:focus {
   color: var(--bs-nav-link-hover-color);
   background-color: white;
-  border-radius: 0px 10px 10px 0px;
+  border-radius: 0px 3px 3px 0px;
   padding-left: 1rem ; 
 }
 .nav-link:focus-visible {
@@ -3809,7 +3810,7 @@ textarea.form-control-lg {
 }
 
 .navbar-nav.ms-4 > .nav-item >.nav-link{
-  border-radius: 10px;
+  border-radius: 3px;
 }
 
 .nav-tabs {
@@ -12135,10 +12136,10 @@ input[type=radio], input[type=checkbox] {
 /*progress*/
 .loader {
   border: 0.6rem solid rgba(37, 38, 125, 0.3);
-  border-radius: 50%;
+  border-radius: 0%;
   border-top-color: #2596be;
-  width: 60px;
-  height: 60px;
+  width: 25px;
+  height: 25px;
   display: inline-block;
 }
 

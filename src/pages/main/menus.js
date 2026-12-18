@@ -70,6 +70,6 @@ export default [
   {
     name: "User Management",
     icon: "bi bi-person-lines-fill",
-    rosute: userMenus,
+    route: userMenus,
   },
 ];

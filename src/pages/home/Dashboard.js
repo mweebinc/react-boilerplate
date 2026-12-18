@@ -104,7 +104,7 @@ class Dashboard extends BasePage {
                     />
                 </div>
 
-                <div className="card border-0 shadow-sm">
+                <div className="card border-0 shadow-sm"  style={{borderRadius:"3px"}}>
                     <div className="card-header bg-white fw-bold">
                         Low Stock Products
                     </div>
@@ -145,7 +145,7 @@ class Dashboard extends BasePage {
 function SummaryCard({ title, value, icon, color }) {
     return (
         <div className="col-sm-6 col-lg-4 col-xl">
-            <div className="card border-0 shadow-sm h-100">
+            <div className="card border-0 shadow-sm h-100"  style={{borderRadius:"3px"}}>
                 <div className="card-body d-flex align-items-center">
                     <div className={`text-${color} fs-2 me-3`}>
                         <i className={`bi ${icon}`}></i>

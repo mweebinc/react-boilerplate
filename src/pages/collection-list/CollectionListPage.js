@@ -164,7 +164,7 @@ class CollectionListPage extends BaseListPage {
                 <Button
                     className="btn btn-primary shadow-sm bg-primary"
                     onClick={this.onClickAdd.bind(this)}
-                    style={{width: '50px', height: '50px', borderRadius: '25px'}}>
+                    style={{width: '50px', height: '50px', borderRadius: '3px'}}>
                     <i className="bi bi-plus-lg"/>
                 </Button>
             </div>

@@ -63,7 +63,7 @@ function Table({
                 className={classNames("table-responsive", className)}
                 ref={setRef}
                 {...props}>
-                <table className="table mb-0 w-100 table-striped" style={{borderRadius:"10px", overflow:"hidden"}}>
+                <table className="table mb-0 w-100 table-striped" style={{borderRadius:"3px", overflow:"hidden"}}>
                     <thead className="table-dark">
                     <Head
                         fields={fields}
