@@ -88,7 +88,6 @@ class MainPage extends BasePage {
                 </nav>  
               </div>
               <div className="m-3"
-                // style={{ backgroundColor: " #6257C7" }}
                 >
                 <button
                   className="text-white btn btn-link"
@@ -145,4 +144,4 @@ class MainPage extends BasePage {
   }
 }
 
-export default withRouter(MainPage);
+export default withRouter(MainPage);                                   
