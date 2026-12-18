@@ -58,7 +58,7 @@ class MainPage extends BasePage {
     if (this.state.loading) {
       return (
         <div className="min-vh-100 d-flex justify-content-center align-items-center ">
-          <Loader />
+          <Loader></Loader>
         </div>
       );
     }
@@ -90,7 +90,7 @@ class MainPage extends BasePage {
               <div className="m-3"
                 >
                 <button
-                  className="nav-link text-white btn btn-link"
+                  className="text-white btn btn-link"
                   onClick={this.onClickSignOut.bind(this)}
 
                 >

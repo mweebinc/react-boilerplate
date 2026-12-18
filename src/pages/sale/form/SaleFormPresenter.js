@@ -6,70 +6,55 @@ class SaleFormPresenter extends BaseFormPresenter {
         this.findObjectUseCase = findObjectUseCase;
     }
 
-    changeTotalamount(change) {
-
-
-        const totalAmount = change;
-        this.change.total_amount = totalAmount;
-        this.object.total_amount = totalAmount;
-
-        console.log(this.object.total_amount);
-    }
-
     onChange(value, field) {
-
         this.change[field] = value;
         this.object[field] = value;
         this.view.setObject(this.object);
         this.view.setChange(this.change);
 
-        // if (Object.keys(this?.change?.items ?? {}).length > 0) {
-        //     console.log("quantity * product" + this.change)
-        //     this.computeTotalAmount(this.change.items)
+        if (Object.keys(this?.change?.items ?? {}).length > 0) {
+        //     if (this.change.items.quantity == 5){
+        //         console.log("nope", this.change.items.quantity);
+        //     return
         // }
+        // console.log("yep", this.change.items.quantity);
+            console.log("computeTotalAmount", this.change)
+            this.computeTotalAmount(this.change)
+        }
 
         if (Object.keys(this?.change?.discount ?? {}).length > 0) {
-            console.log("total_amount * discount" + this.change)
+            console.log("computeFinalAmount", this.change)
             this.computeFinalAmount(this.change)
         }
 
         if (field == "amount_paid" && value) {
-            console.log("amount paid - final amount" + this.change)
+            console.log("computeChange", this.change)
             this.computeChange(this.change);
-        }
-
-        if (field == "order_number" && value) {
-            this.computeTotalAmount(this.change);
         }
     }
 
 
-    async computeTotalAmount(change) {
-        const records = await this.findObjectUseCase.execute("orders", {
-            where: { order_number: change.order_number },
+    computeTotalAmount(change) {
+        const productList = change.items;
+        var totalAmount = 0;
+
+        productList.forEach(element => {
+            const productCost = element.name.selling_price;
+            const quantity = element.quantity;
+
+            element.total_cost = productCost * quantity;
+            totalAmount = totalAmount + (productCost * quantity);
+
+            console.log("total", totalAmount)
         });
 
-        if (records.length < 1) {
-            return
-        } else {
-            console.log("abcdefghijklmnopqrstuv", records);
-            let total = 10;
-            records.forEach(element => {
-                total += element.total_cost;
 
-                console.log("first", element.total_cost, total);
+        this.change.total_amount = totalAmount;
+        this.object.total_amount = totalAmount;
 
-            })
-
-
-            try {
-                this.changeTotalamount(total);
-            } catch (error) {
-                throw error; // rethrow the error to be caught by the caller
-            }
-        }
-
-
+        console.log("productList", productList);
+        console.log("totalAmount", totalAmount);
+        console.log("total amount input", this.change.total_amount);
     }
 
     computeFinalAmount(change) {
@@ -96,16 +81,31 @@ class SaleFormPresenter extends BaseFormPresenter {
         }
     }
 
+    async updateQuantity(change) {  
+        const productList = change.items;
 
+        productList.forEach(element => {
+            const productQuantity = element.name.stock_quantity;
+            const itemQuantity = element.quantity;
 
-    async updateQuantity(change) {
-        const itemQuantity = change.quantity;
-        const productQuantity = change.items.stock_quantity;
+            const newQuantity = productQuantity - itemQuantity;
+            element.name.stock_quantity = newQuantity;
+            this.upsertUseCase.execute("products", element.name);
 
-        const newQuantity = productQuantity - itemQuantity;
-        change.items.stock_quantity = newQuantity;
+            element.order_number = this.object.order_number
+            element.name.name = element.name.name
+            this.upsertUseCase.execute("orders", element);
 
-        await this.upsertUseCase.execute("products", change.items);
+            console.log("for order_number input", element.order_number);
+            console.log("for product name", element.name);
+            console.log("for order_number object", this.object.order_number);
+            console.log("for order_number change", this.change.order_number);
+            console.log("for order", element)
+            console.log("for product", element.name)
+            
+        });
+
+        
     }
 
     async save() {
@@ -123,7 +123,6 @@ class SaleFormPresenter extends BaseFormPresenter {
         }
         try {
             await this.updateQuantity(this.change);
-
             const object = await this.upsertUseCase.execute(collection, this.change);
             this.object = object;
             this.change = {};
@@ -140,12 +139,12 @@ class SaleFormPresenter extends BaseFormPresenter {
             return;
         }
         if (this.change.amount_paid < this.change.final_amount) {
-
             return
         }
         try {
             this.view.submitting();
             if (this.change.amount_change >= 0) {
+                console.log("saving")
                 await this.save();
             }
             this.view.submissionSuccess();

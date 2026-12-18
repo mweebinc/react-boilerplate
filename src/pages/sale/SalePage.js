@@ -1,12 +1,13 @@
 import React from 'react';
 import SalePresenter from './SalePresenter';
-import {Button, dialog, InfiniteScroll, Progress, Table} from "nq-component";
+import {Button, dialog, InfiniteScroll, Progress} from "nq-component";
 import {countObjectUseCase, deleteObjectUseCase, findObjectUseCase, upsertUseCase} from '../../usecases/object';
 import withRouter from "../../withRouter";
 // import Search from "../../components/Search";
 import BaseListPage from "../../base/BaseListPage";
 import NavBar from "../../components/Navbar";
 import InputFactory from "../../components/InputFactory";
+import Table from "../../components/Table"
 import {toDisplayCase} from "nq-component";
 import {parse} from "nq";
 

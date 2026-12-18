@@ -111,7 +111,7 @@ class SignInPage extends BasePage {
                       <div className="text-center">
                         <Button
                           progress={this.state.progress}
-                          style={{ backgroundColor: "#1f1c58" }}
+                          style={{color:"#fff"}}
                           type="submit"
                           className="btn btn-primary w-50"
                         >

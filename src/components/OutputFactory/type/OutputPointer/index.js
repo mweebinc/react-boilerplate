@@ -8,10 +8,11 @@ const defaultProps = {
 function OutputPointer({field, fields, object, target, schemas, indexes}) {
     const schema = schemas.find(s => s.collection === target) || {};
     const _fields = fields || schema.fields || {};
-    const _indexes = indexes || React.useMemo(() => {
+    const defaultIndexes = React.useMemo(() => {
         const items = filterFields(_fields, "_index");
         return items.length > 0 ? items : ['name'];
     }, [_fields]);
+    const _indexes = indexes || defaultIndexes;
 
     const pointer = object[field];
     if (pointer) {

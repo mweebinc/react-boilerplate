@@ -8541,7 +8541,8 @@ textarea.form-control-lg {
 
 .text-dark {
   --bs-text-opacity: 1;
-  color: rgba(var(--bs-dark-rgb), var(--bs-text-opacity)) !important;
+  /* color: rgba(var(--bs-dark-rgb), var(--bs-text-opacity)) !important; */
+  color: #fff;
 }
 
 .text-black {
@@ -12133,11 +12134,11 @@ input[type=radio], input[type=checkbox] {
 }
 /*progress*/
 .loader {
-  border: 0.25rem solid rgba(0, 0, 0, 0.2);
+  border: 0.6rem solid rgba(37, 38, 125, 0.3);
   border-radius: 50%;
-  border-top-color: #3a57a7;
-  width: 24px;
-  height: 24px;
+  border-top-color: #2596be;
+  width: 60px;
+  height: 60px;
   display: inline-block;
 }
 

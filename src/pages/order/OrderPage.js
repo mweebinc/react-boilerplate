@@ -1,12 +1,13 @@
 import React from 'react';
 import OrderPresenter from './OrderPresenter';
-import {Button, dialog, InfiniteScroll, Progress, Table} from "nq-component";
+import {Button, dialog, InfiniteScroll, Progress} from "nq-component";
 import {countObjectUseCase, deleteObjectUseCase, findObjectUseCase, upsertUseCase} from '../../usecases/object';
 import withRouter from "../../withRouter";
 // import Search from "../../components/Search";
 import BaseListPage from "../../base/BaseListPage";
 import NavBar from "../../components/Navbar";
 import InputFactory from "../../components/InputFactory";
+import Table from "../../components/Table"
 import {toDisplayCase} from "nq-component";
 import {parse} from "nq";
 
@@ -57,11 +58,9 @@ class OrderPage extends BaseListPage {
         if (!schema) return <Progress/>;
         return (<>
             <NavBar
-                action={() => (<div className="dropdown dropstart d-inline-block">
-                    <i role="button" data-bs-toggle="dropdown" className="bi bi-three-dots-vertical"></i>
+                action={() => (<div className="dropdown dropstart d-inline-block ">
+                    <i role="button" data-bs-toggle="dropdown" className="bi bi-three-dots-vertical text-dark"></i>
                     <div className="dropdown-menu fs-xs">
-
-
                         <button
                             onClick={this.onClickImport.bind(this)}
                             className="dropdown-item py-3">
@@ -160,14 +159,14 @@ class OrderPage extends BaseListPage {
                     </div>
                 </InfiniteScroll>
             </div>
-            <div className="position-fixed bottom-0 end-0 m-4">
+            {/* <div className="position-fixed bottom-0 end-0 m-4">
                 <Button
                     className="btn btn-primary shadow-sm bg-primary"
                     onClick={this.onClickAdd.bind(this)}
                     style={{width: '50px', height: '50px', borderRadius: '25px'}}>
                     <i className="bi bi-plus-lg"/>
                 </Button>
-            </div>
+            </div> */}
         </>);
     }
 }
