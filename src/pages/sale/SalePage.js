@@ -14,13 +14,35 @@ import { parse } from "nq";
 class SalePage extends BaseListPage {
     constructor(props) {
         super(props);
-        this.presenter = new SalePresenter(this, findObjectUseCase(), countObjectUseCase(), deleteObjectUseCase(), upsertUseCase());
+        this.presenter = new SalePresenter(
+            this, 
+            findObjectUseCase(), 
+            countObjectUseCase(), 
+            deleteObjectUseCase(), 
+            upsertUseCase(),
+        )
+        this.state = {
+            ...this.state,
+            loading: true,
+            bestSeller: null,
+            bestSellerLoading: true,
+            dashboardData: {
+                products: [],
+                stockTransactions: [],
+                sales: [],
+                lowStockProducts: [],
+                totalSales: 0
+            }
+        };
+    }
+
+    componentDidMount() {
+        this.presenter.componentDidMount();
     }
 
     /*when class change*/
     componentDidUpdate(prevProps, prevState) {
         this.presenter.componentDidUpdate(prevProps, prevState);
-        this.presenter.bestSeller();
     }
 
     closeDialog() {
@@ -56,11 +78,25 @@ class SalePage extends BaseListPage {
         this.setState({ bestSeller, bestSellerLoading: false });
     }
 
+    setDashboardData(dashboardData) {
+        this.setState({ dashboardData });
+    }
+
+    onClickRefresh() {
+        this.presenter.loadDashboardData();
+    }
+
     render() {
         const schema = this.getSchema("sales");
         const { objects, selected, count, loading } = this.state;
 
         const { bestSeller, bestSellerLoading } = this.state;
+        
+
+        const {
+            sales,
+            totalSales
+        } = this.state.dashboardData;
         if (!schema) return <Progress />;
         return (<>
             <NavBar
@@ -131,6 +167,8 @@ class SalePage extends BaseListPage {
                                 acc[key] = properties;
                                 return acc;
                             }, {})}/> */}
+                            <div className="row g-3 mb-4">
+
 
                         <div className="col-sm-6 col-lg-4 col-xl">
                             <div className="card border-0 shadow-sm h-100">
@@ -141,12 +179,45 @@ class SalePage extends BaseListPage {
                                     <div>
                                         <div className="text-muted small">Best Seller</div>
 
-                                        <div className="fw-bold fs-4"> <i className="bi bi-basket"></i>  {bestSeller?.name}</div>
-                                        <small>{bestSeller?.quantity} sold</small>
+                                        <div className="fw-bold fs-4"> <i className="bi bi-basket"></i>  {bestSeller?.name || (bestSellerLoading ? "Loading..." : "No sales yet")}</div>
+                                        {/* <small>{bestSeller?.quantity} sold</small> */}
                                     </div>
                                 </div>
                             </div>
                         </div>
+
+                        <div className="col-sm-6 col-lg-4 col-xl">
+                            <div className="card border-0 shadow-sm h-100">
+                                <div className="card-body d-flex align-items-center">
+                                    <div className={`text-blue fs-2 me-3`}>
+
+                                    </div>
+                                    <div>
+                                        <div className="text-muted small">Sales</div>
+
+                                        <div className="fw-bold fs-4"> <i className="bi bi-piggy-bank"></i>  {sales.length}</div>
+                                        <small>   </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="col-sm-6 col-lg-4 col-xl">
+                            <div className="card border-0 shadow-sm h-100">
+                                <div className="card-body d-flex align-items-center">
+                                    <div className={`text-blue fs-2 me-3`}>
+
+                                    </div>
+                                    <div>
+                                        <div className="text-muted small">Total Sales</div>
+
+                                        <div className="fw-bold fs-4"> <i className="bi bi-cash-stack"></i> PHP {totalSales}</div>
+                                        <small></small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                            </div>
                         <Table
                             fields={schema.fields}
                             objects={objects}
