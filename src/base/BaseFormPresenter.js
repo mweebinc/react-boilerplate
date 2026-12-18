@@ -61,6 +61,7 @@ class BaseFormPresenter {
             this.object = object;
             this.change = {};
             this.view.setObject(this.object);
+            this.view.navigateBack()
         } catch (error) {
             throw error; // rethrow the error to be caught by the caller
         }
@@ -75,7 +76,7 @@ class BaseFormPresenter {
             this.view.submitting();
             await this.save();
             this.view.submissionSuccess();
-            this.view.showSuccessSnackbar("Successfully saved!");
+            this.view.showSuccessSnackbar("Sucscessfully saved!");
         } catch (error) {
             this.view.submissionError(error);
             this.view.showError(error);

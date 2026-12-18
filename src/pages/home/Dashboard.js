@@ -100,12 +100,7 @@ class Dashboard extends BasePage {
                         icon="bi-cash-stack"
                         color="info"
                     />
-                    <SummaryCard
-                        title="Stock Transactions"
-                        value={stockTransactions.length}
-                        icon="bi-arrow-left-right"
-                        color="success"
-                    />
+                    
                 </div>
 
                 <div className="card border-0 shadow-sm">
